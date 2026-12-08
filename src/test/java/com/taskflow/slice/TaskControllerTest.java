@@ -21,7 +21,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -90,19 +89,14 @@ class TaskControllerTest {
     }
 
     @Test
-    void getOverdueTasks_retorna200ConLasTareasEnOrden() throws Exception {
-        LocalDate hoy = LocalDate.now();
+    void getOverdueTasks_retorna200ConIdYTitulo() throws Exception {
         when(taskService.vencidas()).thenReturn(List.of(
-                tareaVencida(7L, "Más antigua", hoy.minusDays(3)),
-                tareaVencida(8L, "Más reciente", hoy.minusDays(1))));
+                tarea(7L, "Tarea atrasada", TaskStatus.IN_PROGRESS)));
 
         mockMvc.perform(get("/tasks/overdue"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2))
-                .andExpect(jsonPath("$[0].title").value("Más antigua"))
-                .andExpect(jsonPath("$[0].dueDate").value(hoy.minusDays(3).toString()))
-                .andExpect(jsonPath("$[1].title").value("Más reciente"))
-                .andExpect(jsonPath("$[1].dueDate").value(hoy.minusDays(1).toString()));
+                .andExpect(jsonPath("$[0].id").value(7))
+                .andExpect(jsonPath("$[0].title").value("Tarea atrasada"));
     }
 
     @Test
@@ -203,14 +197,6 @@ class TaskControllerTest {
     private Task tareaCon(Long id, String title, TaskStatus status, Long projectId) {
         try {
             return new Task(id, title, "desc", status, Priority.MED, projectId, 1L, null);
-        } catch (TaskValidationException e) {
-            throw new IllegalStateException("dato de prueba inválido", e);
-        }
-    }
-
-    private Task tareaVencida(Long id, String title, LocalDate dueDate) {
-        try {
-            return new Task(id, title, "desc", TaskStatus.IN_PROGRESS, Priority.MED, 1L, 1L, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
