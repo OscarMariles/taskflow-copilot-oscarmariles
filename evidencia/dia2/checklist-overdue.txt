@@ -1,0 +1,32 @@
+ specs/overdue.md                                   | 42 ++++++++++++++++++++++
+ .../com/taskflow/controller/TaskController.java    |  8 +++++
+ .../java/com/taskflow/service/TaskService.java     |  8 +++++
+ .../com/taskflow/slice/TaskControllerTest.java     | 25 +++++++++++++
+ .../java/com/taskflow/unit/TaskServiceTest.java    | 29 +++++++++++++++
+ 5 files changed, 112 insertions(+)
+25	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
+29	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
++    /** GET /tasks/overdue — tareas vencidas ordenadas por fecha límite. */
++    /** Lista solo las tareas vencidas, ordenadas por fecha límite ascendente. */
+MUTANTE: quitado .sorted(TaskOrders.POR_FECHA) de vencidas()
+
+[ERROR] [7mTests run: 8, Failures: 1, Errors: 0, Skipped: 0[0m
+[INFO] [7mBUILD[0m FAILURE
+RESTAURADO: TaskService.java quedó exactamente como estaba.
++                .andExpect(jsonPath("$[1].title").value("Más reciente"))
++                .andExpect(jsonPath("$[1].dueDate").value(hoy.minusDays(1).toString()));
++                .filter(Task::estaVencida)
++                .sorted(TaskOrders.POR_FECHA)
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+11	0	src/test/java/com/taskflow/slice/TaskControllerTest.java
+33	0	src/test/java/com/taskflow/unit/TaskServiceTest.java
++    /** GET /tasks/overdue — tareas vencidas ordenadas por fecha límite. */
++    /** Lista solo las tareas vencidas, ordenadas por fecha límite ascendente. */
+MUTANTE: quitado .sorted(TaskOrders.POR_FECHA) de vencidas()
+
+[ERROR] [7mTests run: 8, Failures: 1, Errors: 0, Skipped: 0[0m
+[INFO] [7mBUILD[0m FAILURE
+RESTAURADO: TaskService.java quedó exactamente como estaba.
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
